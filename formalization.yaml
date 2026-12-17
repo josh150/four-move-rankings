@@ -1,0 +1,136 @@
+version: "v0.4"
+project:
+  name: "Four moves and the price of separating control from memory"
+  authors: ["Josh Miller"]
+  responsible_maintainers: ["Josh Miller"]
+  license: MIT
+  description: >-
+    For each k at least three, a deterministic machine with 4k+1 locations
+    and k+1 bits admits at most four moves from any start and achieves four.
+    A location score that can inspect the addressed bit has optimal span four.
+    Splitting the score into a control term and a common memory function raises
+    the minimum span to 12 times 2^k minus 3k minus 11. Equality fixes the
+    memory function up to translation. A supporting rank bound limits the span
+    needed by general feasible single-register Boolean rules.
+classification:
+  arxiv: ["cs.LO", "cs.DM"]
+  msc2020: ["68Q60"]
+sources:
+  - title: "Four moves and the price of separating control from memory"
+    type: original-proof
+    authors: ["Josh Miller"]
+    relationship: other
+    location: "Solution.lean"
+    note: "This project presents the Wander ranking proofs and the family-specific equality case. See README.md and PRIOR-WORK.md for the argument and literature comparison. Priority remains open."
+  - title: "Efficient Algorithms for Checking Fast Termination in VASS"
+    authors: ["Tomáš Brázdil", "Krishnendu Chatterjee", "Antonín Kučera", "Petr Novotný", "Dominik Velan"]
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/abs/1708.09253"
+    note: "Section 3 uses location offsets and common counter weights."
+  - title: "Efficient Algorithms for Asymptotic Bounds on Termination Time in VASS"
+    authors: ["Tomáš Brázdil", "Krishnendu Chatterjee", "Antonín Kučera", "Petr Novotný", "Dominik Velan", "Florian Zuleger"]
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/abs/1804.10985"
+    note: "Theorem 4.1 and Figure 3. Complementary places yield the additive flip inequalities on Boolean markings."
+  - title: "Applying CEGAR to the Petri Net State Equation"
+    authors: ["Harro Wimmel", "Karsten Wolf"]
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/abs/1208.2159"
+    note: "Spurious solutions illustrate the loss of ordering information."
+  - title: "Multi-dimensional Rankings, Program Termination, and Complexity Bounds of Flowchart Programs"
+    authors: ["Christophe Alias", "Alain Darte", "Paul Feautrier", "Laure Gonnord"]
+    type: paper
+    relationship: background
+    location: "https://perso.ens-lyon.fr/christophe.alias/pub/sas2010.pdf"
+    note: "A separate affine ranking at each program point includes addressed-bit tables."
+  - title: "Higher-Dimensional Potential Heuristics for Optimal Classical Planning"
+    authors: ["Florian Pommerening", "Malte Helmert", "Blai Bonet"]
+    type: paper
+    relationship: background
+    location: "https://ai.dmi.unibas.ch/papers/pommerening-et-al-aaai2017.pdf"
+    note: "Feature dimension provides a comparison between additive potentials and control-bit pairs."
+  - title: "Correlation Complexity of Classical Planning Domains"
+    authors: ["Jendrik Seipp", "Florian Pommerening", "Gabriele Röger", "Malte Helmert"]
+    type: paper
+    relationship: background
+    location: "https://ai.dmi.unibas.ch/papers/seipp-et-al-ijcai2016.pdf"
+    note: "Theorem 9 constructs a VisitAll heuristic using exponentially growing weights."
+  - title: "Higher-Dimensional Potential Heuristics: Lower Bound Criterion and Connection to Correlation Complexity"
+    authors: ["Simon Dold", "Malte Helmert"]
+    type: paper
+    relationship: background
+    location: "https://ai.dmi.unibas.ch/papers/dold-helmert-icaps2024.pdf"
+    note: "ICAPS 2024 criteria for lower bounds on feature dimension."
+  - title: "Compact Representatives of Potential Heuristics"
+    authors: ["Simon Dold", "Malte Helmert"]
+    type: paper
+    relationship: background
+    location: "https://ai.dmi.unibas.ch/papers/dold-helmert-icaps2026wshsdip.pdf"
+    note: "Theorem 10 uses Cramer's rule and Hadamard's inequality for integer representatives preserving heuristic comparisons."
+related_formalizations:
+  - id: "https://github.com/josh150/langton-separated-clocks/commit/806a0a70184d3d6ba757c52768dc4f0355b20c9b"
+    relationship: other
+    note: "Josh Miller, Optimal separated clocks for cyclic Langton ants. Fixed-control register replacement and an additivity criterion. This family has an explicit equality case across controls."
+status:
+  scope: >-
+    Unit gain on every enabled move. All states may be starts and span includes
+    terminals. Separation and rigidity concern k at least three. The general
+    upper bound assumes feasibility and permits new control scores.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra (Codex)", "Anthropic Claude Fable 5.2"]
+      framework: "Human-directed Wander follow-up and independent AI review"
+      tool_setup: >-
+        In Josh Miller’s Wander experiment, Claude Opus 5.5 chose to study
+        Langton’s ant. Claude Fable 5.2 reproduced the slow growth of RRRLL
+        in simulation and flagged it for follow-up. Codex found the same walk
+        in McNamara’s earlier census. Miller directed the ant-clock research
+        and asked how it might extend to proofs of program termination.
+        GPT-6.3 Astra in Codex constructed the four-move family and ran
+        finite experiments. In a separate session the same model
+        formalized the separation, rigidity and general upper bound in Lean.
+        Another Astra session ported the proofs, simplified Boolean feasibility
+        and prepared the interface. Claude Fable 5.2 reviewed the first
+        candidate and wrote the bridge proof. Codex integrated and checked the revision.
+      prompting_notes: "Explore the cost of separation, formalize the arguments, challenge the claims and assess earlier work."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local Lean and remote model inference"
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude Fable 5.2"]
+  notes: >-
+    A separate Claude Code session reviewed the first candidate on 17 December
+    2026, independently reproduced the proofs and contributed a subsequent
+    bridge. Codex checked the revised development. No independent human report.
+    Three intentional Challenge holes are excluded from proof counts.
+fidelity:
+  divergences: >-
+    Lean uses increasing scores. Negation converts them to decreasing ranks.
+    The smaller cases in the README and the asymptotic interpretation are
+    explanatory. The bridge is checked in Solution outside the three targets.
+alignment:
+  statements:
+    - source: "README, Four moves"
+      lean: Gap.separation
+      module: Solution
+      status: proved
+      note: "Principal result covering the exact separated optimum, four moves, optimal addressed-bit score and projected connectivity."
+    - source: "README, Rigidity"
+      lean: Gap.rigidity
+      module: Solution
+      status: proved
+      note: "Equality case for arbitrary optimal control scores. Only the memory function is fixed up to translation."
+    - source: "README, General upper bound"
+      lean: Binary.upper
+      module: Solution
+      status: proved
+      note: "Supporting application of a small-solution bound to Boolean rules. Gap.familyBound specializes it to the example."

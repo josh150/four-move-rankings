@@ -1,0 +1,17 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+⚠ [5111/5113] Replayed Challenge
+warning: Challenge.lean:62:8: declaration uses `sorry`
+warning: Challenge.lean:74:8: declaration uses `sorry`
+warning: Challenge.lean:108:8: declaration uses `sorry`
+Build completed successfully (5113 jobs).
+Challenge.lean:62:8: warning: declaration uses `sorry`
+Challenge.lean:74:8: warning: declaration uses `sorry`
+Challenge.lean:108:8: warning: declaration uses `sorry`
+'Gap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.card_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.familyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 6 targets in Solution.
+Finite replay matched.

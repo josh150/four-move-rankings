@@ -1,0 +1,31 @@
+Local macOS diagnostic only. Comparator sandbox disabled for this trusted checkout.
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [3859/3861] Replayed Challenge
+warning: Challenge.lean:62:8: declaration uses `sorry`
+warning: Challenge.lean:74:8: declaration uses `sorry`
+warning: Challenge.lean:108:8: declaration uses `sorry`
+Build completed successfully (3861 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Gap.separation, Gap.rigidity, Binary.upper, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (5109 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Gap.separation, Gap.rigidity, Binary.upper, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 31260 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: stats: phases: parse 0.1s (index 0.0s), check 0.6s
+con-leche: stats: check pool: 0.631s wall, 16 workers, 31263 records, busy 9.919s (98.1%); tail 0.013s after the last start, 16 busy then, 0.050s worker-time in it (23.4%)
+con-leche: accepted 31263 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 31263 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
