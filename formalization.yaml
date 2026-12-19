@@ -104,6 +104,14 @@ automation:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Local Lean and remote model inference"
+  notes: >-
+    Josh Miller directed the project and is its responsible maintainer.
+    AI systems generated the mathematical arguments, exposition and proof code.
+    Human names in this metadata record project credit and responsibility,
+    not a claim of copyright in AI-generated expression. The MIT permission
+    applies only to copyright Josh Miller holds in the project's own materials;
+    third-party material and dependencies retain their original terms and notices.
+    See NOTICE for scope and retained credits.
 review:
   status: agent-reviewed
   reviewers: ["Anthropic Claude Fable 5.2"]
