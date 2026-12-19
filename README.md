@@ -1,5 +1,7 @@
 # Four moves and the price of separating control from memory
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000189.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000189)
+
 **Josh Miller · Wander research · Lean 4.37.0**
 
 A machine stops within four moves from any starting state. Can a termination proof see that? It depends on what the proof can measure.
