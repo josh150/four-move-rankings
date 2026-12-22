@@ -74,7 +74,7 @@ Thus each marginal is at least wᵢ = 4·2^i − 3. Going from all zeros to all 
 
 For equality use the weighted sum of the one bits. Set J(S)=0. Give Aᵢ an offset of two for i ≤ 1 and zero otherwise. Give Bᵢ the offset plus wᵢ+1 and Cᵢ the offset plus 2wᵢ+2. Set J(D₀)=2 and every other D score to zero.
 
-**Why all starts matter.** Every enabled edge must gain one. Span compares every pair of states, including terminals. In particular the lower bound compares Cₖ₋₁ at all ones with Aₖ₋₁ at all zeros, although neither state reaches the other. If we require gain and measure span only along the four-move trace above, take F(x)=x₀ and give Dₖ₋₁, S, A₀ and D₀ the scores 0, 1, 3 and 4. The successive sums are 0, 1, 2, 3 and 4. Restrictions to other reachable sets require separate analysis.
+**Why all starts matter.** Every enabled edge must gain one. Span compares every pair of states, including terminals. In particular the lower bound compares Cₖ₋₁ at all ones with Aₖ₋₁ at all zeros, although neither state reaches the other. If we require gain and measure span only along the four-move trace above, take F(x)=x₀ and give Dₖ₋₁, S, A₀ and D₀ the scores 0, 1, 3 and 3. The successive sums are 0, 1, 2, 3 and 4. Restrictions to other reachable sets require separate analysis.
 
 ## Rigidity
 
